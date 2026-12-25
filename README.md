@@ -23,7 +23,14 @@ EduNova is a modern educational platform designed to deliver an engaging and acc
 
 ## 📸 Project Screenshots
 
-Screenshots showcasing the EduNova interface will be added here.
+### 🏠 Homepage
+![EduNova Homepage](screenshots/edunova-1.png)
+
+### 🔐 Login Page
+![EduNova Login](screenshots/edunova-3.png)
+
+### 📝 Sign-up Page
+![EduNova Sign Up](screenshots/edunova-2.png)
 
 ## 📁 Project Structure
 
