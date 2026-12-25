@@ -1,0 +1,963 @@
+/* ==========================================================================
+  GLOBAL DESIGN SYSTEM & ROOT STYLE GUIDE
+   ========================================================================== */
+
+:root {
+  /* --- 1. Color System --- */
+  /* Brand Colors (Reconciled from active styles) */
+  --color-primary: #1d4ed8;          /* Active Brand Blue (Hardcoded in elements) */
+  --color-primary-rgb: 29, 78, 216;  /* For alpha-channel utilities */
+  --color-indigo-legacy: #4f46e5;    /* Unused structural color from root */
+  --color-indigo-hover: #4338ca;     /* Unused structural color hover */
+  
+  /* Text / Ink Colors */
+  --color-text-dark: #111111;        /* High-contrast Headings (Hero/Headers) */
+  --color-text-main: #333333;        /* Standard Base Body Text */
+  --color-text-muted: #666666;       /* Subheadings, Hero/CTA paragraphs */
+  --color-text-blockquote: #444444;  /* Testimonial & Dropdown links */
+  --color-text-footer: #555555;      /* Footer column texts */
+  --color-text-light: #777777;       /* Small feature card body text */
+  --color-text-caption: #999999;     /* Ultra-muted footer bottoms */
+  
+  /* Background / Surface Colors */
+  --color-bg-body: #f5f8ff;          /* Global baseline canvas */
+  --color-bg-surface: #ffffff;       /* Pure white panels, cards, and sections */
+  --color-bg-dropdown-hover: #f5f8ff;/* Dropdown interactive fill */
+  
+  /* UI Feedback / Accents */
+  --color-rating: #f59e0b;           /* Star evaluation gold */
+  --color-accent-violet: #7c3aed;    /* Core system token violet */
+  --color-accent-soft: #eef2ff;      /* Token soft selection tint */
+
+  /* Course Track Accents */
+  --color-track-fs: #378add;
+  --color-track-fs-bg: #e6f1fb;
+  --color-track-dm: #ef9f27;
+  --color-track-dm-bg: #faeeda;
+  --color-track-ux: #d4537e;
+  --color-track-ux-bg: #fbeaf0;
+  --color-track-ai: #7f77dd;
+  --color-track-ai-bg: #eeedfe;
+
+  /* Layout Dividers / Borders */
+  --color-border-nav: #f0f0f0;       /* Navbar separator line */
+  --color-border-footer: #eeeeee;    /* Footer division panels */
+  --color-border-dropdown: #f9f9f9;  /* Dropdown contextual divider */
+
+  /* --- 2. Typography Tokens --- */
+  --font-family-main: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  
+  /* Line Heights */
+  --lh-tight: 1.2;
+  --lh-base: 1.6;
+
+  /* Font Weights */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Desktop Font Sizes */
+  --size-h1: 2.5rem;
+  --size-h2-cta: 2.5rem;
+  --size-h2: 2.2rem;
+  --size-h3: 1.1rem;
+  --size-h4: 1.1rem;
+  --size-p-hero: 1.1rem;
+  --size-blockquote: 1.2rem;
+  --size-body: 1rem;
+  --size-text-sm: 0.9rem;
+  --size-text-meta: 0.85rem;
+  --size-text-xs: 0.8rem;
+
+  /* --- 3. Spatial System (Layout & Margins) --- */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-15: 15px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-25: 25px;
+  --space-30: 30px;
+  --space-40: 40px;
+  --space-50: 50px;
+  --space-60: 60px;
+  --space-80: 80px;
+  --space-100: 100px;
+  
+  --layout-max-width: 1200px;
+
+  /* --- 4. Border Radius System --- */
+  --radius-xs: 5px;                  /* Button course default */
+  --radius-sm: 8px;                  /* Icon box, primary/outline button, dropdown */
+  --radius-md: 12px;                 /* Dynamic course cards */
+  --radius-lg: 15px;                 /* Features pod, testimonial canvas */
+  --radius-xl: 20px;                 /* Hero layout image framework, CTA box */
+  --radius-full: 50%;                /* Circular layout wrappers (avatars/social) */
+
+  /* --- 5. Shadow System --- */
+  --shadow-sm: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.05);        /* Course cards normal state */
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.03);       /* Testimonials panel alignment */
+  --shadow-xl: 0 10px 30px rgba(0, 0, 0, 0.05);       /* Feature offset pod stack */
+  --shadow-dropdown: 0px 10px 25px rgba(0, 0, 0, 0.1); /* Context dropdown overlay */
+  
+  /* Interaction Elevation Profiles */
+  --shadow-hover-card: 0 20px 40px rgba(0, 0, 0, 0.1);
+  --shadow-hover-button: 0 5px 15px rgba(29, 78, 216, 0.4);
+
+  /* --- 6. Transition & Timing System --- */
+  --transition-fast: 0.3s ease;
+  --transition-normal: 0.4s ease;
+  --transition-slow: 0.5s ease;
+  --transition-interactive: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+  TYPOGRAPHY CLASSES
+   ========================================================================== */
+
+.heading-1 {
+  font-family: var(--font-family-main);
+  font-size: var(--size-h1);
+  line-height: var(--lh-tight);
+  color: var(--color-text-dark);
+  margin-bottom: var(--space-20);
+}
+
+.heading-2 {
+  font-family: var(--font-family-main);
+  font-size: var(--size-h2);
+  color: var(--color-text-dark);
+  margin-bottom: var(--space-10);
+}
+
+.heading-2-cta {
+  font-family: var(--font-family-main);
+  font-size: var(--size-h2-cta);
+  color: var(--color-text-dark);
+  margin-bottom: var(--space-10);
+}
+
+.heading-3 {
+  font-family: var(--font-family-main);
+  font-size: var(--size-h3);
+  color: var(--color-text-dark);
+}
+
+.heading-4 {
+  font-family: var(--font-family-main);
+  font-size: var(--size-h4);
+  color: var(--color-text-dark);
+  margin-bottom: var(--space-25);
+}
+
+.text-p-hero {
+  font-family: var(--font-family-main);
+  font-size: var(--size-p-hero);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-30);
+}
+
+.text-p-cta {
+  font-family: var(--font-family-main);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-30);
+}
+
+.text-body {
+  font-family: var(--font-family-main);
+  line-height: var(--lh-base);
+  color: var(--color-text-main);
+}
+
+.text-blockquote {
+  font-family: var(--font-family-main);
+  font-size: var(--size-blockquote);
+  font-style: italic;
+  color: var(--color-text-blockquote);
+  margin-bottom: var(--space-15);
+}
+
+.text-cite {
+  font-family: var(--font-family-main);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-dark);
+  font-style: normal;
+}
+
+.text-nav-link {
+  font-family: var(--font-family-main);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-main);
+  text-decoration: none;
+}
+
+.text-dropdown-link {
+  font-family: var(--font-family-main);
+  font-size: var(--size-text-sm);
+  color: var(--color-text-blockquote) !important;
+}
+
+.text-footer-link {
+  font-family: var(--font-family-main);
+  font-size: var(--size-text-sm);
+  color: var(--color-text-footer);
+  text-decoration: none;
+}
+
+.text-footer-p {
+  font-family: var(--font-family-main);
+  font-size: var(--size-text-sm);
+  color: var(--color-text-footer);
+  margin-bottom: var(--space-10);
+}
+
+.text-feature-muted {
+  font-family: var(--font-family-main);
+  font-size: var(--size-text-sm);
+  color: var(--color-text-light);
+}
+
+.text-meta {
+  font-family: var(--font-family-main);
+  font-size: var(--size-text-meta);
+  color: var(--color-text-muted);
+}
+
+.text-caption {
+  font-family: var(--font-family-main);
+  font-size: var(--size-text-xs);
+  color: var(--color-text-caption);
+}
+
+.highlight {
+  color: var(--color-primary);
+}
+
+.rating {
+  color: var(--color-rating);
+  font-weight: var(--weight-bold);
+}
+
+/* ==========================================================================
+  BUTTON SYSTEM
+   ========================================================================== */
+
+/* Base Structural Reset for Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--font-family-main);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  border: none;
+  background: transparent;
+}
+
+/* Primary Button Modifier */
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-bg-surface);
+  padding: 10px 25px;
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-semibold);
+  transition: var(--transition-interactive);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover-button);
+  filter: brightness(1.1);
+}
+
+/* Outline Button Modifier */
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  padding: 10px 25px;
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-medium);
+  transition: var(--transition-interactive);
+}
+
+.btn-outline:hover {
+  background-color: rgba(var(--color-primary-rgb), 0.05);
+  transform: translateY(-2px);
+}
+
+/* Course Specific Full-Width Button */
+.btn-course {
+  width: 100%;
+  padding: 10px;
+  background: var(--color-primary);
+  color: var(--color-bg-surface);
+  border-radius: var(--radius-xs);
+  font-weight: var(--weight-normal);
+  transition: var(--transition-interactive);
+}
+
+.btn-course:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover-button);
+  filter: brightness(1.1);
+}
+
+/* ==========================================================================
+  GLOBAL UTILITY CLASSES
+   ========================================================================== */
+
+/* Structural Layouts */
+.container {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-center {
+  display: grid;
+  place-items: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Alignments */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Structural Components */
+.card {
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-hover-card);
+}
+
+.section {
+  padding: var(--space-80) var(--space-20);
+}
+
+/* ==========================================================================
+  RESPONSIVE TYPOGRAPHY ADJUSTMENTS
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  :root {
+    /* Responsive downsizing of prominent display font classes */
+    --size-h1: 2rem;
+  }
+}
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f5f8ff;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Placeholders */
+.logo-placeholder {
+  width: 120px;
+  height: 35px;
+  background: #ffffff;
+}
+.hero-illustration-placeholder {
+  width: 100%;
+  height: 350px;
+  background: #f0f0f0;
+  border-radius: 20px;
+}
+.icon-placeholder {
+  width: 42px;
+  height: 42px;
+  background: #e0e0e0;
+  border-radius: 8px;
+  margin-right: 15px;
+}
+.course-img-placeholder {
+  width: 100%;
+  height: 180px;
+  background: #e8e8e8;
+  border-bottom: 1px solid #eee;
+}
+.avatar-placeholder {
+  width: 120px;
+  height: 120px;
+  background: #ddd;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.social-circle {
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 16px;
+}
+.inline-icon {
+  width: 16px;
+  height: 16px;
+  background: #ccc;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+/* Navigation */
+.navbar {
+  padding: 20px 0;
+  border-bottom: 1px solid #f0f0f0;
+  background-color: #ffffff;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  margin: 0 15px;
+  font-weight: 500;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #1d4ed8;
+  color: #1d4ed8;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #1d4ed8;
+  border: none;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+/* Hero Section */
+.hero {
+  padding: 80px 0;
+  background-color: #ffffff;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.hero-text h1 {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: #111;
+}
+.highlight {
+  color: #1d4ed8;
+}
+.hero-text p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+.hero-btns {
+  display: flex;
+  gap: 15px;
+}
+
+/* Features Section */
+.features {
+  display: flex;
+  justify-content: space-between;
+  padding: 40px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border-radius: 15px;
+  margin-top: -50px;
+  position: relative;
+  z-index: 2;
+}
+
+.feature-card {
+  display: flex;
+  align-items: center;
+  width: 30%;
+}
+.feature-card h3 {
+  font-size: 1.1rem;
+}
+.feature-card p {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+/* Courses Section */
+.courses {
+  padding: 80px 20px;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.section-header h2 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.course-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+}
+.course-info {
+  padding: 20px;
+}
+.course-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #666;
+  margin: 15px 0;
+}
+.rating {
+  color: #f59e0b;
+  font-weight: bold;
+}
+.btn-course {
+  width: 100%;
+  padding: 10px;
+  background: #1d4ed8;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Testimonials */
+.testimonials {
+  padding: 60px 20px;
+}
+.testimonial-box {
+  display: flex;
+  background: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+  align-items: center;
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  border:2px, solid, rgba(29, 78, 216, 0.20);
+}
+
+blockquote {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #444;
+  margin-bottom: 15px;
+}
+cite {
+  font-weight: bold;
+  color: #111;
+  font-style: normal;
+}
+
+/* CTA Section */
+.cta {
+  text-align: center;
+  padding: 100px 20px;
+  background: #ffffff;
+  border-radius: 20px;
+  margin-bottom: 80px;
+  width: 100vw;
+  border:2px, solid, rgba(29, 78, 216, 0.10);
+}
+
+.cta h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+.cta p {
+  margin-bottom: 30px;
+  color: #666;
+}
+
+/* Footer */
+.site-footer {
+  background: #fff;
+  padding: 60px 0;
+  border-top: 1px solid #eee;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+.footer-col h4 {
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+}
+.footer-col ul {
+  list-style: none;
+}
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+.footer-col ul li a {
+  text-decoration: none;
+  color: #555;
+  font-size: 0.9rem;
+}
+.footer-col p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+.social-icons {
+  margin-top: 20px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 40px;
+  font-size: 0.8rem;
+  color: #999;
+  border-top: 1px solid #eee;
+  margin-top: 40px;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-btns {
+    justify-content: center;
+  }
+  .features {
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 0;
+  }
+  .feature-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .testimonial-box {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-auth {
+    display: none;
+  }
+}
+/* --- 1. Animation Keyframes --- */
+
+/* Fade in from bottom */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle float for the hero illustration */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* --- 2. Applying Animations to Elements --- */
+
+.hero-text {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.hero-illustration-placeholder {
+  animation:
+    fadeInUp 1s ease-out forwards,
+    float 5s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+
+.feature-card {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Staggered entry for feature cards */
+.feature-card:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.feature-card:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.feature-card:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.course-card {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Staggered entry for course cards */
+.course-card:nth-child(1) {
+  animation-delay: 0.4s;
+}
+.course-card:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.course-card:nth-child(3) {
+  animation-delay: 0.8s;
+}
+.course-card:nth-child(4) {
+  animation-delay: 1s;
+}
+
+/* --- 3. Interactive Hover Effects --- */
+
+/* Buttons: Scale and Brightness */
+.btn-primary,
+.btn-outline,
+.btn-course {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(29, 78, 216, 0.4);
+  filter: brightness(1.1);
+}
+
+.btn-outline:hover {
+  background-color: rgba(29, 78, 216, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Course Cards: Elevation and Image Zoom effect simulation */
+.course-card {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.course-card:hover .course-img-placeholder {
+  filter: brightness(0.9);
+  transition: filter 0.3s ease;
+}
+.btn-course:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(29, 78, 216, 0.4);
+  filter: brightness(1.1);
+}
+/* Navigation Links: Underline effect */
+.nav-links a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: #1d4ed8;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+/* ========================================
+  DROPDOWN MENU STYLES
+   ======================================== */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 200px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    z-index: 1001;
+    top: 100%;
+    left: 0;
+    margin-top: 10px;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    
+    /* Animation Trigger */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+    color: #444 !important;
+    padding: 12px 20px;
+    display: block;
+    font-size: 0.9rem;
+    margin: 0 !important; /* Reset margin from main nav links */
+    border-bottom: 1px solid #f9f9f9;
+}
+
+.dropdown-content a:last-child {
+    border-bottom: none;
+}
+
+/* Hover Effects */
+.dropdown-content a:hover {
+    background-color: #f5f8ff;
+    color: #1d4ed8 !important;
+    padding-left: 25px; /* Subtle slide effect on hover */
+}
+
+/* Show the menu on hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Keep the dropdown open when moving mouse to the content */
+.dropdown:hover .dropbtn {
+    color: #1d4ed8;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .dropdown-content {
+        position: static;
+        box-shadow: none;
+        border: none;
+        display: block; /* Show inline on mobile if needed */
+        opacity: 1;
+        transform: none;
+        padding-left: 20px;
+    }
+}
+
+/* Testimonial Box subtle scale */
+.testimonial-box {
+  transition: transform 0.5s ease;
+}
+
+.testimonial-box:hover {
+  transform: scale(1.02);
+}

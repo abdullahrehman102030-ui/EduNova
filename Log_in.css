@@ -1,0 +1,335 @@
+/* General Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f8ff;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: #2563eb;
+}
+
+/* Placeholders */
+.logo-placeholder { width: 60px; height: 40px; background: #e0e0e0; }
+.logo-placeholder-sm { width: 60px; height: 40px; background: #e0e0e0; margin-bottom: 20px; }
+.illustration-placeholder { width: 100%; max-width: 400px; height: 400px; background: #f5f8ff; margin: 40px 0; border-radius: 10px; }
+.icon-placeholder-inline { width: 30px; height: 30px; background: #ccc; display: inline-block; vertical-align: middle; margin-right: 8px; }
+.icon-placeholder-inline-2 { width: 20px; height: 20px; background: #ccc; display: inline-block; vertical-align: middle; margin-right: 8px; }
+.social-icon-placeholder { width: 18px; height: 18px; background: #ccc; margin-right: 10px; }
+.field-icon-placeholder { width: 20px; height: 20px; background: #ddd; position: absolute; left: 10px; top: 12px; }
+.field-icon-placeholder.eye { left: auto; right: 10px; }
+.social-circle { width: 32px; height: 32px; background: #ffffff; border-radius: 50%; display: inline-block; margin-right: 10px; border-radius: 0.5px,solid,#ffffff; }
+
+
+/* Hero Section */
+.main-wrapper {
+    padding: 60px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.brand-text { color: #2563eb; font-weight: bold; }
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+}
+
+.hero-subtext {
+    color: #666;
+    max-width: 450px;
+    line-height: 1.6;
+}
+
+.stats-row {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+}
+
+.stat-item strong { display: block; font-size: 1.1rem; }
+.stat-item span { font-size: 0.85rem; color: #666; }
+
+/* Card & Form */
+.signup-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.signup-card h2 { text-align: center; margin-bottom: 5px; font-size: 1.8rem; }
+.form-subtext { text-align: center; color: #777; margin-bottom: 25px; font-size: 0.9rem; }
+
+.social-auth {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn-social {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.divider {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+    color: #999;
+}
+
+.divider::before, .divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: #eee;
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; margin-bottom: 8px; font-size: 0.85rem; font-weight: 600; color: #444; }
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.8rem;
+    margin: 20px 0;
+    color: #666;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: #0047ff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+/* Footer */
+.site-footer {
+    background: #fff;
+    padding: 60px 0 20px;
+    margin-top: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.footer-col h4 { margin-bottom: 20px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { color: #555; font-size: 0.9rem; }
+.footer-col p { color: #555; font-size: 0.9rem; margin-bottom: 10px; }
+
+.social-links { margin-top: 15px; }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 40px;
+    font-size: 0.8rem;
+    color: #999;
+    border-top: 1px solid #eee;
+    margin-top: 40px;
+}
+
+/* Responsive Queries */
+@media (max-width: 992px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-content { text-align: center; }
+    .hero-subtext { margin: 0 auto; }
+    .illustration-placeholder { margin: 30px auto; }
+    .stats-row { justify-content: center; }
+}
+
+@media (max-width: 768px) {
+    .nav-links, .nav-auth { display: none; }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    .social-auth { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-content h1 { font-size: 1.8rem; }
+}
+/* ========================================
+1. SIGN-UP PAGE SPECIFIC ANIMATIONS
+========================================
+*/
+
+/* Entrance for the left content */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Entrance for the Sign-Up Card */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Subtle pulse for icons on hover */
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* ========================================
+2. APPLYING ANIMATIONS
+========================================
+*/
+
+/* Left Side Content */
+.hero-content {
+    animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.illustration-placeholder {
+    animation: float 6s ease-in-out infinite; /* Reusing the float from landing page */
+}
+
+/* The Sign-Up Card */
+.signup-card {
+    opacity: 0;
+    animation: slideInRight 0.8s ease-out 0.2s forwards;
+    transition: box-shadow 0.3s ease;
+}
+
+.signup-card:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Input Wrapper Interactions */
+.input-wrapper {
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    border: 1px solid transparent; /* Base for transition */
+    border-radius: 6px;
+}
+
+/* When the user clicks into an input, the whole wrapper reacts */
+.input-wrapper:focus-within {
+    transform: translateX(5px);
+    border-color: #1d4ed8;
+}
+
+.input-wrapper:focus-within .field-icon-placeholder {
+    background-color: #1d4ed8; /* Icon lights up when typing */
+    animation: iconBounce 0.5s ease;
+}
+
+/* Social Buttons Hover */
+.btn-social {
+    transition: all 0.3s ease;
+}
+
+.btn-social:hover {
+    background-color: #f8faff;
+    border-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* ========================================
+3. UNIFIED PRIMARY BUTTON (Same as Landing Page)
+========================================
+*/
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+    background: #0047ff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 71, 255, 0.3);
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+
+.btn-primary:hover::after {
+    left: 100%;
+    transition: 0.6s;
+}
